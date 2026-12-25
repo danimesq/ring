@@ -53,6 +53,31 @@ target hardware.
 
 
 
+Redox ARMv7 / AArch32
+--------------------
+
+The repository contains ARM-specific implementation files, including ARMv7
+assembly sources and ARM CPU feature-detection code. Their presence does not
+by itself establish that the complete crate builds and runs on Redox ARMv7.
+
+For the Redox ARMv7-A / Cortex-A7 bring-up, validate the following separately:
+
+* Confirm the exact Rust target configuration and supported ARM instruction
+  features used by the Redox toolchain.
+* Check that build-script target detection selects appropriate ARMv7 sources
+  and does not assume AArch64 or x86.
+* Verify AAPCS32, alignment, atomics, and the target's floating-point/NEON
+  feature assumptions.
+* Build the crate against the Redox ARMv7 sysroot and resolve C/assembly
+  toolchain and linker integration.
+* Run the cryptographic test suite under the Cortex-A7 QEMU environment, then
+  record physical-board results separately.
+* Verify that runtime CPU feature detection never selects instructions that
+  the actual Cortex-A7 configuration does not support.
+
+This is a validation checklist, not a claim that Redox ARMv7 is already a
+supported or tested target.
+
 Contributing
 ------------
 
